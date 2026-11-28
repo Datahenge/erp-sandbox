@@ -28,10 +28,13 @@ needs.
   behind the ERPNext login alone.
 - **A restored copy behaves like production until it is neutralised.** Its
   stored credentials decrypt, its email accounts send, its scheduler runs, and
-  its integrations call live endpoints. Neutralise it with
+  its integrations call live endpoints. Install
   [Cofferdam](https://github.com/Datahenge/cofferdam_app) (the Frappe app;
   library at [datahenge/cofferdam](https://github.com/datahenge/cofferdam))
-  before anyone uses the site. erp-sandbox does none of this.
+  before anyone uses the site. It blocks or redirects outgoing email, blocks
+  Frappe webhooks, and checks custom integrations against a per-environment
+  policy. It does not stop the scheduler or remove stored credentials.
+  erp-sandbox does none of this.
 - **`developer_mode` is on** (#49). Error tracebacks are shown to whoever
   triggers them, third parties included.
 
